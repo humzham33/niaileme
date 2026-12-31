@@ -20,16 +20,16 @@
             $(this).attr("aria-expanded", $item.hasClass("active"));
         });
 
-        // 3. 手机端导航菜单切换
+       // 3. 手机端导航菜单切换
         $(".nav-toggle, #menuToggle").on("click", function () {
             const $nav = $(".nav-menu, #navMenu");
-            $nav.toggleClass("active");
-            $(this).attr("aria-expanded", $nav.hasClass("active"));
+            $nav.toggleClass("open");
+            $(this).attr("aria-expanded", $nav.hasClass("open"));
         });
 
         $(window).on("resize", function () {
             if ($(window).width() > 768) {
-                $(".nav-menu, #navMenu").removeClass("active");
+                $(".nav-menu, #navMenu").removeClass("open");
                 $(".nav-toggle, #menuToggle").attr("aria-expanded", "false");
             }
         });
